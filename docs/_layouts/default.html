@@ -5,11 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {%- seo -%}
   <link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/crows.css' | relative_url }}">
+  <script type="module" src="{{ '/assets/js/crows.mjs' | relative_url }}"></script>
   {%- feed_meta -%}
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   {% include header.html %}
+  {% include crow-streetscape.html %}
   <main id="main" class="page-content" tabindex="-1">
     <div class="wrapper">{{ content }}</div>
   </main>
