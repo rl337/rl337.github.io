@@ -125,3 +125,23 @@ The three revised project notes include small Python examples checked against th
 current source. June also includes a conceptual architecture SVG exported from
 the shared socials visualization studio with the Watercolor skin. Its editable
 composition is kept locally under socials/.env/diagrams/.
+
+## Crow streetscape
+
+Every shared-layout page includes an original SVG streetscape using the Watercolor
+palette. Two crows are there to begin with. After a short reading pause, others
+fly in, land on wires or ledges, and occasionally move around or call. The
+population is capped at twelve on larger screens and five below 600px.
+
+Sound starts off on every page and can be enabled with **Sound off**. The calls
+are quiet synthesized effects made locally with Web Audio; there are no audio
+downloads or microphone permissions. **Pause crows** freezes the scene, and
+**Hide scene** collapses it. Hiding, pausing, or switching tabs also turns sound
+off; it must be enabled again. Controls and population reset on navigation.
+Reduced-motion preferences show two still, silent crows. On short landscape
+screens the scene scrolls away with the page instead of staying pinned.
+
+The behavior engine lives in `docs/assets/js/crow-colony.mjs`; drawing, controls,
+and lifecycle handling are in `crows.mjs`, and sound is in `crow-audio.mjs`.
+Resizing rebuilds the perches and starts the colony again. `run_checks.sh` runs
+the Node behavior/audio tests as well as the existing site checks.

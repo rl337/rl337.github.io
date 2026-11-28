@@ -8,6 +8,10 @@ if [ ! -f /.dockerenv ] && [ -z "${DOCKER_CONTAINER:-}" ]; then
 fi
 python3 -m pip install -r scripts/requirements.txt
 (cd docs; if ! bundle check; then bundle install; fi)
+node --check docs/assets/js/crow-colony.mjs
+node --check docs/assets/js/crow-audio.mjs
+node --check docs/assets/js/crows.mjs
+node --test scripts/tests/*.test.mjs
 python3 -m compileall -q scripts
 flake8 scripts/analyze_repos.py scripts/tests --max-line-length=100 --ignore=E501,W503
 black --check scripts/analyze_repos.py scripts/tests
