@@ -173,3 +173,21 @@ test('unsupported or rejected audio is an ordinary silent fallback', async () =>
   class DeniedContext extends FakeContext { async resume() { throw Error('denied'); } }
   assert.equal(await new CrowAudio(DeniedContext).enable(), false);
 });
+
+
+test('roof perches and crow bodies stay in bounds across phone, tablet, and desktop widths', () => {
+  for (const width of [320, 390, 599, 600, 650, 720, 800, 844, 1024, 1440, 1920]) {
+    const { slots, cap } = makePerches(width);
+    assert.ok(slots.length >= cap);
+    for (const kind of ['wire', 'roof', 'line']) {
+      const peers = slots.filter(slot => slot.id.startsWith(kind));
+      for (let i = 1; i < peers.length; i++) {
+        assert.ok(peers[i].x - peers[i - 1].x >= 40);
+      }
+    }
+    for (const slot of slots) {
+      assert.ok(slot.x >= 20 && slot.x <= width - 20, `${width}: ${slot.id}`);
+      assert.ok(slot.y >= 48 && slot.y <= 98);
+    }
+  }
+});

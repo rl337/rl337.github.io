@@ -11,12 +11,15 @@ export function makePerches(width) {
     slots.push({ id: 'wire-' + i, x: pole + (wireEnd - pole) * t,
       y: 48 + 4 * t + 38 * t * (1 - t) });
   }
-  for (let i = 0; i < (mobile ? 2 : 4); i++) {
-    slots.push({ id: 'roof-' + i, x: roof + 21 + i * (mobile ? 32 : 43), y: 80 });
+  const roofCount = mobile ? 2 : Math.min(4, Math.floor((width - roof) / 48));
+  const roofGap = (width - roof - 42) / (roofCount - 1);
+  for (let i = 0; i < roofCount; i++) {
+    slots.push({ id: 'roof-' + i, x: roof + 21 + i * roofGap, y: 80 });
   }
   if (!mobile) {
-    for (let i = 0; i < 4; i++) {
-      const t = .12 + i * .22;
+    const lineCount = width < 1000 ? 2 : 4;
+    for (let i = 0; i < lineCount; i++) {
+      const t = .12 + i * (.66 / (lineCount - 1));
       slots.push({ id: 'line-' + i, x: width * (.34 + .25 * t),
         y: 92 + 18 * t * (1 - t) });
     }
