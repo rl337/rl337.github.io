@@ -1,6 +1,7 @@
 """Check the production artifact, including routes the safe build omits."""
 
 import os
+import re
 import shutil
 import subprocess
 from html.parser import HTMLParser
@@ -79,7 +80,7 @@ def test_navigation_archive_and_taxonomy_routes():
     for route in routes:
         page = output(route)
         text = page.read_text()
-        assert 'href="/assets/main.css"' in text
+        assert re.search(r'href="/assets/main\.css\?v=\d+"', text)
         assert 'href="#main"' in text
         assert 'aria-label="Main navigation"' in text
         assert_local_links_resolve(text, page)
