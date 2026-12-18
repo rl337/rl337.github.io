@@ -131,12 +131,20 @@ def test_every_restored_article_is_rendered_and_listed():
 def test_curated_project_links_and_watercolor_styles():
     projects = yaml.safe_load((DOCS / "_data/projects.yml").read_text())
     names = {p["title"] for p in projects if p["featured"]}
-    assert names == {"Mechaharness", "pyiv", "Metro", "Submediant"}
+    assert names == {"Mechaharness", "pyiv", "Metro", "Submediant", "Waxworks"}
     links = Elements(output("/projects/").read_text()).links
     for project in projects:
         assert project["site_url"] in links
         if project.get("repository"):
             assert project["repository"] in links
+        if project.get("gallery_url"):
+            assert project["gallery_url"] in links
+        if project.get("logo"):
+            logo = project["logo"]
+            assert logo["path"] in Elements(output("/projects/").read_text()).resources
+            assert output(logo["path"]).is_file()
+            assert logo["width"] > 0 and logo["height"] > 0
+            assert logo["alt"]
         for tag in project.get("substack_tags", []) + project.get("substack_posts", []):
             assert tag["url"] in links
     css = (SITE / "assets/main.css").read_text()

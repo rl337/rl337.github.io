@@ -12,12 +12,20 @@ Related Substack writing is linked where available.
 {% assign featured_projects = site.data.projects | where: "featured", true %}
 {% for project in featured_projects %}
 <article class="project-card">
+  {% if project.logo %}
+  <img class="project-logo" src="{{ project.logo.path | relative_url | escape }}"
+       alt="{{ project.logo.alt | escape }}" width="{{ project.logo.width }}" height="{{ project.logo.height }}"
+       loading="lazy" decoding="async">
+  {% endif %}
   <p class="eyebrow">{{ project.kind | escape }}</p>
   <h2><a href="{{ project.site_url | relative_url | escape }}">{{ project.title | escape }}</a></h2>
   <p>{{ project.description | escape }}</p>
   <ul class="project-links">
     <li><a href="{{ project.site_url | relative_url | escape }}">{{ project.site_label | escape }}</a></li>
     {% if project.repository %}<li><a href="{{ project.repository | escape }}">Source code</a></li>{% endif %}
+    {% if project.gallery_url %}
+    <li><a href="{{ project.gallery_url | escape }}">{{ project.gallery_label | default: "Browse the gallery" | escape }}</a></li>
+    {% endif %}
     {% for tag in project.substack_tags %}
     <li><a href="{{ tag.url | escape }}">Substack: {{ tag.title | escape }}</a></li>
     {% endfor %}
