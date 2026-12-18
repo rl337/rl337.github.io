@@ -38,6 +38,22 @@
   site_url: /categories/submediant/
   site_label: Read the original project posts
   substack_tags: []
+- title: Waxworks
+  featured: true
+  kind: 3D modelling & film
+  summary: Procedural 3D modelling, animation and rendering in Python.
+  description: A Python-based procedural 3D modelling, animation and rendering toolkit featuring parameterized assets, natural environments and GPU-accelerated film production.
+  repository: https://github.com/rl337/waxworks
+  site_url: https://rl337.org/waxworks/
+  site_label: Read the documentation
+  gallery_url: https://rl337.org/waxworks/gallery.html
+  gallery_label: Browse the gallery
+  logo:
+    path: /assets/images/projects/waxworks-logo.png
+    alt: Waxworks logo
+    width: 2172
+    height: 724
+  substack_tags: []
 - title: Confidence
   featured: false
   kind: Data
